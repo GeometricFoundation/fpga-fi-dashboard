@@ -89,7 +89,6 @@ This framework is designed to support evidence generation for:
     IEC 61508-2 (Requirements for electrical/electronic/programmable electronic safety-related systems)
 
 Contact: Medesani Ph.D. Massimo/Geometric Foundation
-Academic Reference: Under Review at IEEE Transactions on Reliability (2026).
 Quick Start
 
 The Admissibility Boundary
