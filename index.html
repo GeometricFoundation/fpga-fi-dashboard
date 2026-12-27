@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FPGA Fault Injection Framework — Benchmark Dashboard</title>
+<title>FPGA Fault Injection Framework — Simulated Data Dashboard</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:#09090b;color:#e4e4e7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.5}
@@ -77,23 +77,23 @@ footer p{font-size:12px;color:#a1a1aa}
 <div class="container">
 <h1><span class="icon">&#x1F4BB;</span> FPGA Fault Injection Framework</h1>
 <div class="badges">
-<span class="badge badge-green">&#x2713; CI Passing</span>
-<span class="badge badge-gray">Coverage 99.7%</span>
-<span class="badge badge-purple">3 Platforms</span>
+<span class="badge badge-yellow">Simulated data</span>
+<span class="badge badge-gray">Preset detection rate 99.7%</span>
+<span class="badge badge-purple">3 modelled platforms</span>
 <span class="badge badge-yellow">v2.4.1</span>
-<span class="badge badge-gray">ACM/IEEE Artifact</span>
-<span class="badge badge-green"><span class="live-dot"></span> Pipeline Active</span>
+<span class="badge badge-gray">Simulation prototype</span>
+<span class="badge badge-gray">Static page</span>
 </div>
 </div>
 </header>
 <div class="container">
-<div class="kpi-grid">
-<div class="kpi-card"><div class="kpi-label">Total Faults Injected</div><div class="kpi-value" style="color:#10b981" id="fc">1,247,893</div><div class="kpi-sub">Across all platforms &amp; cores</div></div>
-<div class="kpi-card"><div class="kpi-label">SEU Detection Rate</div><div class="kpi-value" style="color:#3b82f6">99.72%</div><div class="kpi-sub">Weighted average coverage</div></div>
-<div class="kpi-card"><div class="kpi-label">Avg Area Overhead</div><div class="kpi-value" style="color:#f59e0b">4.8%</div><div class="kpi-sub">LUT overhead from injector logic</div></div>
-<div class="kpi-card"><div class="kpi-label">Platforms Validated</div><div class="kpi-value" style="color:#8b5cf6">3</div><div class="kpi-sub">Xilinx &middot; Intel &middot; Lattice</div></div>
+<div role="note" style="margin-top:24px;padding:16px 20px;border:1px solid rgba(245,158,11,0.5);border-radius:10px;background:rgba(245,158,11,0.1);color:#fde68a;font-size:14px"><strong>Simulated data.</strong> All figures on this page are synthetic and illustrative. Detection rates are preset parameters of the simulator, not measurements on FPGA hardware. This page is static and is not connected to a running pipeline. No ISO 26262 or DO-254 compliance is claimed.</div><div class="kpi-grid">
+<div class="kpi-card"><div class="kpi-label">Simulated Faults</div><div class="kpi-value" style="color:#10b981" id="fc">1,247,893</div><div class="kpi-sub">Illustrative figure, not a measurement</div></div>
+<div class="kpi-card"><div class="kpi-label">Simulated SEU Detection Rate</div><div class="kpi-value" style="color:#3b82f6">99.72%</div><div class="kpi-sub">Preset simulator parameter</div></div>
+<div class="kpi-card"><div class="kpi-label">Assumed Area Overhead</div><div class="kpi-value" style="color:#f59e0b">4.8%</div><div class="kpi-sub">Preset value, not a synthesis result</div></div>
+<div class="kpi-card"><div class="kpi-label">Platforms Modelled</div><div class="kpi-value" style="color:#8b5cf6">3</div><div class="kpi-sub">Xilinx &middot; Intel &middot; Lattice</div></div>
 </div>
-<div class="section"><div class="section-card"><div class="section-header"><h3>CI/CD Pipeline Architecture</h3><p>Vendor-independent fault injection pipeline</p></div><div class="section-body"><div class="pipeline">
+<div class="section"><div class="section-card"><div class="section-header"><h3>Proposed Pipeline Architecture</h3><p>Design of a vendor-independent fault injection pipeline; timings are estimates</p></div><div class="section-body"><div class="pipeline">
 <div class="stage"><span class="stage-num">1</span><span class="stage-title">RTL Synthesis</span><p class="stage-desc">Vendor-specific synthesis with injector overlay</p><div class="stage-meta"><span>Vivado / Quartus / Diamond</span><span>~3-5 min</span></div></div>
 <div class="arrow">&#x2192;</div>
 <div class="stage"><span class="stage-num">2</span><span class="stage-title">Bitstream Generation</span><p class="stage-desc">Generate programming files with fault injection primitives</p><div class="stage-meta"><span>Vendor toolchain</span><span>~2-4 min</span></div></div>
@@ -104,17 +104,17 @@ footer p{font-size:12px;color:#a1a1aa}
 <div class="arrow">&#x2192;</div>
 <div class="stage"><span class="stage-num">5</span><span class="stage-title">Report &amp; Dashboard</span><p class="stage-desc">Generate JSON/HTML reports, update benchmark dashboard</p><div class="stage-meta"><span>CI/CD reporter</span><span>&lt;30 sec</span></div></div>
 </div></div></div></div>
-<div class="section"><div class="section-card"><div class="section-header"><h3>Credibility Signals</h3><p>Key validation milestones (Section 7.2)</p></div><div class="section-body"><div class="cred-grid">
-<div class="cred-item"><div style="color:#34d399;font-size:18px">&#x2713;</div><div><span class="cred-id">CS-01</span> <span class="badge badge-green" style="font-size:10px">Validated</span><div class="cred-title">Multi-Vendor Reproducibility</div><div class="cred-desc">Identical fault injection results across Xilinx, Intel, and Lattice toolchains with &lt;0.1% variance.</div></div></div>
-<div class="cred-item"><div style="color:#34d399;font-size:18px">&#x2713;</div><div><span class="cred-id">CS-02</span> <span class="badge badge-green" style="font-size:10px">Validated</span><div class="cred-title">CI/CD Pipeline Automation</div><div class="cred-desc">Fully automated fault injection pipeline with GitHub Actions integration and self-hosted FPGA runners.</div></div></div>
-<div class="cred-item"><div style="color:#34d399;font-size:18px">&#x2713;</div><div><span class="cred-id">CS-03</span> <span class="badge badge-green" style="font-size:10px">Validated</span><div class="cred-title">99.5%+ SEU Detection Coverage</div><div class="cred-desc">Consistent detection coverage above 99.5% across all RISC-V core variants and FPGA platforms.</div></div></div>
+<div class="section"><div class="section-card"><div class="section-header"><h3>Design Goals</h3><p>Milestones to be demonstrated on real hardware (Section 7.2)</p></div><div class="section-body"><div class="cred-grid">
+<div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-01</span> <span class="badge badge-gray" style="font-size:10px">Simulated only</span><div class="cred-title">Multi-Vendor Reproducibility</div><div class="cred-desc">Goal: matching fault injection results across Xilinx, Intel, and Lattice toolchains. Not yet shown on hardware.</div></div></div>
+<div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-02</span> <span class="badge badge-gray" style="font-size:10px">Simulated only</span><div class="cred-title">CI/CD Pipeline Automation</div><div class="cred-desc">Goal: automated fault injection pipeline with GitHub Actions and self-hosted FPGA runners.</div></div></div>
+<div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-03</span> <span class="badge badge-gray" style="font-size:10px">Simulated only</span><div class="cred-title">99.5%+ SEU Detection Coverage</div><div class="cred-desc">Goal: detection coverage above 99.5% across RISC-V cores and FPGA platforms. Current figures are preset in the simulator.</div></div></div>
 <div class="cred-item"><div style="color:#fbbf24;font-size:18px">&#x25CF;</div><div><span class="cred-id">CS-04</span> <span class="badge badge-yellow" style="font-size:10px">In Progress</span><div class="cred-title">Neutron Beam Cross-Validation</div><div class="cred-desc">Correlation of fault injection results with physical neutron beam testing at LANSCE/CHiP facilities.</div></div></div>
 <div class="cred-item"><div style="color:#fbbf24;font-size:18px">&#x25CF;</div><div><span class="cred-id">CS-05</span> <span class="badge badge-yellow" style="font-size:10px">In Progress</span><div class="cred-title">ISO 26262 Compliance Path</div><div class="cred-desc">Mapping of fault injection methodology to automotive functional safety standard requirements.</div></div></div>
-<div class="cred-item"><div style="color:#34d399;font-size:18px">&#x2713;</div><div><span class="cred-id">CS-06</span> <span class="badge badge-green" style="font-size:10px">Validated</span><div class="cred-title">Sub-5% Area Overhead</div><div class="cred-desc">Injector logic maintains below 5% LUT overhead for SEU fault models on all validated platforms.</div></div></div>
+<div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-06</span> <span class="badge badge-gray" style="font-size:10px">Simulated only</span><div class="cred-title">Sub-5% Area Overhead</div><div class="cred-desc">Goal: injector logic below 5% LUT overhead for SEU fault models. Current figures are assumed values.</div></div></div>
 <div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-07</span> <span class="badge badge-gray" style="font-size:10px">Planned</span><div class="cred-title">DO-254 Alignment</div><div class="cred-desc">Alignment with aerospace design assurance standard for airborne electronic hardware.</div></div></div>
-<div class="cred-item"><div style="color:#34d399;font-size:18px">&#x2713;</div><div><span class="cred-id">CS-08</span> <span class="badge badge-green" style="font-size:10px">Validated</span><div class="cred-title">1M+ Faults Injected</div><div class="cred-desc">Total cumulative fault injection count exceeding one million across all pipeline runs.</div></div></div>
+<div class="cred-item"><div style="color:#71717a;font-size:18px">&#x25CB;</div><div><span class="cred-id">CS-08</span> <span class="badge badge-gray" style="font-size:10px">Simulated only</span><div class="cred-title">1M+ Faults Injected</div><div class="cred-desc">Goal: more than one million injected faults. The count shown above is illustrative.</div></div></div>
 </div></div></div></div>
-<div class="section"><div class="section-card"><div class="section-header"><h3>CI/CD Pipeline Status</h3><p>Latest fault injection runs across all platforms</p></div><div class="section-body" style="overflow-x:auto"><table>
+<div class="section"><div class="section-card"><div class="section-header"><h3>Example Runs (simulated data)</h3><p>Illustrative entries showing the report format; these runs were not executed on hardware</p></div><div class="section-body" style="overflow-x:auto"><table>
 <thead><tr><th>Run ID</th><th>Platform</th><th>Core</th><th>Status</th><th>Duration</th><th>Coverage</th><th>Timestamp</th></tr></thead>
 <tbody>
 <tr><td class="mono">FI-2024-0892</td><td><span class="vendor-dot xilinx"></span>Xilinx Zynq</td><td>RISC-V RV32I</td><td><span class="pass">PASS</span></td><td class="mono">4m 23s</td><td style="color:#34d399" class="mono">99.72%</td><td class="mono" style="color:#71717a">2024-12-15 14:32</td></tr>
@@ -128,12 +128,12 @@ footer p{font-size:12px;color:#a1a1aa}
 <tr><td class="mono">FI-2024-0900</td><td><span class="vendor-dot lattice"></span>Lattice ECP5</td><td>IBEX Core</td><td><span class="pass">PASS</span></td><td class="mono">5m 29s</td><td style="color:#34d399" class="mono">99.48%</td><td class="mono" style="color:#71717a">2024-12-15 15:16</td></tr>
 <tr><td class="mono">FI-2024-0901</td><td><span class="vendor-dot xilinx"></span>Xilinx Zynq</td><td>RISC-V RV64I</td><td><span class="running">RUNNING</span></td><td class="mono">1m 52s</td><td style="color:#fbbf24" class="mono">99.45%</td><td class="mono" style="color:#71717a">2024-12-15 15:22</td></tr>
 </tbody></table></div></div></div>
-<div class="section"><div class="section-card"><div class="section-header"><h3>Fault Model Breakdown</h3></div><div class="section-body" style="display:grid;grid-template-columns:1fr;gap:16px">
+<div class="section"><div class="section-card"><div class="section-header"><h3>Fault Model Breakdown (simulated data)</h3><p>Preset simulator parameters and illustrative values</p></div><div class="section-body" style="display:grid;grid-template-columns:1fr;gap:16px">
 <div class="kpi-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:rgba(16,185,129,0.15)">&#x26A1;</span><strong style="color:#e4e4e7">SEU (Single Event Upset)</strong></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px"><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Detection</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#10b981">99.72%</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Avg Latency</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">1.2 us</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Faults/min</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">1,247</div></div></div><div class="progress-bar"><div class="progress-fill" style="width:99.72%;background:#10b981"></div></div></div>
 <div class="kpi-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:rgba(245,158,11,0.15)">&#x26A1;</span><strong style="color:#e4e4e7">Bit-Flip</strong></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px"><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Detection</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#f59e0b">98.94%</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Avg Latency</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">2.8 us</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Faults/min</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">892</div></div></div><div class="progress-bar"><div class="progress-fill" style="width:98.94%;background:#f59e0b"></div></div></div>
 <div class="kpi-card"><div style="display:flex;align-items:center;gap:8px;margin-bottom:16px"><span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;background:rgba(139,92,246,0.15)">&#x26A1;</span><strong style="color:#e4e4e7">Timing Fault</strong></div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px"><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Detection</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#8b5cf6">97.31%</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Avg Latency</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">4.6 us</div></div><div><div style="font-size:10px;color:#71717a;text-transform:uppercase">Faults/min</div><div style="font-size:1.25rem;font-weight:700;font-family:monospace;color:#e4e4e7">534</div></div></div><div class="progress-bar"><div class="progress-fill" style="width:97.31%;background:#8b5cf6"></div></div></div>
 </div></div></div>
-<div class="section"><div class="section-card"><div class="section-header"><h3>Platform Comparison</h3><p>FPGA resource utilization across validated platforms</p></div><div class="section-body" style="overflow-x:auto"><table>
+<div class="section"><div class="section-card"><div class="section-header"><h3>Platform Comparison (simulated data)</h3><p>Illustrative resource figures for the modelled platforms, not synthesis reports</p></div><div class="section-body" style="overflow-x:auto"><table>
 <thead><tr><th>Metric</th><th style="text-align:right"><span class="vendor-dot xilinx"></span>Xilinx Zynq</th><th style="text-align:right"><span class="vendor-dot intel"></span>Intel Cyclone V</th><th style="text-align:right"><span class="vendor-dot lattice"></span>Lattice ECP5</th></tr></thead>
 <tbody>
 <tr><td style="font-weight:500">Max Clock Freq</td><td class="mono" style="text-align:right;color:#34d399">450 MHz</td><td class="mono" style="text-align:right;color:#fbbf24">380 MHz</td><td class="mono" style="text-align:right;color:#a78bfa">320 MHz</td></tr>
@@ -150,9 +150,6 @@ footer p{font-size:12px;color:#a1a1aa}
 <div class="deploy-step"><span class="deploy-num">3</span><span class="deploy-title">Enable Pages</span><p class="deploy-desc">Go to Settings, Pages, Deploy from branch: main. Dashboard live in ~1 minute!</p></div>
 </div><div class="tip"><div class="tip-title">Single-File Advantage</div><div class="tip-text">This dashboard is pure HTML and CSS. No build step, no node_modules, no _next folder. Works anywhere, including GitHub Pages.</div></div></div></div></div>
 </div>
-<footer><div class="container"><p>Reproducible FPGA Fault Injection Framework &middot; Artifact Evaluation Ready &middot; commit a3f7c2d &middot; v2.4.1</p></div></footer>
-<script>
-var c=1247893;var el=document.getElementById("fc");setInterval(function(){c+=Math.floor(Math.random()*3)+1;el.textContent=c.toLocaleString()},800);
-</script>
+<footer><div class="container"><p>Reproducible FPGA Fault Injection Framework &middot; Simulated data &middot; v2.4.1</p></div></footer>
 </body>
 </html>

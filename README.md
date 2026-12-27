@@ -1,4 +1,9 @@
-Reproducible FPGA Fault Injection Framework: An Execution Admissibility Suite
+# Reproducible FPGA Fault Injection Framework: An Execution Admissibility Suite
+
+> **Status: simulation prototype. All published results are simulated data.**
+> Detection rates are preset parameters of the simulator, not measurements on FPGA hardware. The figures must not be used as safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
+>
+> Signed receipts and hardware injection are part of the proposed design; the published campaign runner does not perform them.
 
 1. Executive Summary & Narrowed Scope
 
@@ -40,7 +45,7 @@ Reference Use Case: RISC-V PLIC on Xilinx Artix-7
 
     Execution: Deterministic SEU injection campaign targeting interrupt priority registers.
 
-    Output: A signed Execution Receipt proving that the 98.5% Diagnostic Coverage (DC) claimed in the FMEDA is consistent with the specific hardware instance managed by the Linux Kernel.
+    Intended output: A signed Execution Receipt linking the Diagnostic Coverage (DC) claimed in the FMEDA (98.5% in the simulated example) to the specific hardware instance managed by the Linux Kernel.
 
 5. Getting Started
 
@@ -52,23 +57,24 @@ Prerequisites
     Supported EDA Toolchain (Vivado / Quartus / Yosys)
 
 Quick Deployment
-code Bash
 
+```bash
 # Clone the repository
-git clone https://github.com/your-repo/fpga-fault-injection-framework.git
-cd fpga-fault-injection-framework
+git clone https://github.com/GeometricFoundation/fpga-fi-docker.git
+cd fpga-fi-docker
 
-# Launch the Admissibility Suite
-docker-compose up --build
+# Build the image and run a simulated campaign
+docker compose up --build fi-runner
 
-# Generate a Signed Execution Receipt
-./scripts/run_campaign.sh --target risc_v_plic --mode exhaustive
+# Or run a short simulated test
+make smoke-test
+```
 
 6. Documentation & Evidence
 
     Formal Specification: Detailed logic of the Execution Admissibility Boundary.
 
-    Evidence Example: A sample JSON "Safety Receipt" showing the cryptographic anchors (Hash, Digest, Signature).
+    Evidence Example: A fictitious JSON "Safety Receipt" showing the format of the cryptographic anchors (Hash, Digest, Signature).
 
     Partnership Roadmap: Strategic 12-month execution timeline for global certification.
 
@@ -90,4 +96,4 @@ The Admissibility Boundary
 
 Architecture Diagram
 
-Benchmarks: (Link to your Dashboard)
+Simulated data dashboard: https://geometricfoundation.github.io/fpga-fi-dashboard/

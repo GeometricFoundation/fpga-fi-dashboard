@@ -1,4 +1,9 @@
-Technical Specification: Execution Admissibility Boundary (EAB)
+# Technical Specification: Execution Admissibility Boundary (EAB)
+
+> **Status: simulation prototype. All published results are simulated data.**
+> Detection rates are preset parameters of the simulator, not measurements on FPGA hardware. The figures must not be used as safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
+>
+> This document describes the intended design. The published campaign runner does not perform signing or hardware injection.
 
 This repository implements the Execution Admissibility Boundary (EAB), a formal framework designed to transition FPGA fault-injection from a "testing activity" to a "certified evidence generation process" for safety-critical systems (ISO 26262, DO-254).
 1. Core Definitions: Reproducibility vs. Admissibility
@@ -43,7 +48,7 @@ To demonstrate the efficacy of the EAB framework, we provide a specific validati
 
     Objective: Verify that a transient fault in the interrupt priority logic does not lead to a "silent" failure of the Safety-Critical Interrupt Service Routine (ISR).
 
-    Admissibility Claim: The framework generates an Execution Receipt proving that the claimed 98.5% Diagnostic Coverage (DC) was calculated using the exact RTL version integrated into the final SoC, with zero environmental drift.
+    Admissibility Claim (design goal): The framework is intended to generate an Execution Receipt showing that the claimed Diagnostic Coverage (98.5% in the simulated example) was calculated using the exact RTL version integrated into the final SoC, with zero environmental drift.
 
 4. Why This Framework Is Necessary
 
