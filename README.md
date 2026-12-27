@@ -1,98 +1,39 @@
-# Reproducible FPGA Fault Injection Framework: An Execution Admissibility Suite
+# Reproducible FPGA Fault Injection Framework
 
-> **Status: simulation prototype. All published results are simulated data.**
-> Detection rates are preset parameters of the simulator, not measurements on FPGA hardware. The figures must not be used as safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
->
-> Signed receipts and hardware injection are part of the proposed design; the published campaign runner does not perform them.
+> **All published results are simulated data.** No FPGA was tested. The figures are not safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
 
-1. Executive Summary & Narrowed Scope
+Results page: https://geometricfoundation.github.io/fpga-fi-dashboard/
 
-This framework is a specialized Safety-Evidence Engine designed for the Integrity Attestation of Hardware-Software Interfaces (HSI) in FPGA-accelerated safety-critical systems.
+The framework asks one question: when bits flip in an interrupt controller, how often does it fail without anyone noticing? Version 3 replaces the preset detection rates of earlier versions with outcomes computed by a bit-accurate simulator.
 
-Unlike general-purpose reliability tools, this framework addresses the specific "Admissibility Gap" in the ISO 26262 / DO-254 V-Model. It provides a cryptographic bridge between FPGA RTL verification and OS-level safety orchestration (e.g., Linux via the ELISA Project), ensuring that the diagnostic signals the kernel relies upon are authentic, untampered, and verified in runtime.
+## Results
 
-2. Core Innovation: The Execution Admissibility Boundary (EAB)
+Share of silent failures, exhaustive campaigns, seed 42, 256 cycles:
 
-The primary technical contribution of this work is the shift from simple Reproducibility to Autonomous Admissibility.
-Concept	Definition	Evidentiary Value
-Reproducibility	The ability to recreate the environment via Dockerized toolchains and CI/CD pipelines.	Proves the toolchain is functional.
-Admissibility	The cryptographic proof that a specific benchmark result is authentically derived from an untampered artifact.	Certified Evidence for safety auditors.
-The EAB Implementation
+| Protection | Storage bits | One bit flipped | Two adjacent bits flipped |
+|---|---|---|---|
+| None | 51 | 48.70% | 57.18% |
+| Parity per register | 63 | 0% | 32.49% |
+| TMR | 153 | 0% | 0% |
+| Lockstep | 102 | 0% | 0% |
 
-To prevent "validity transfer risk," the framework enforces an autonomous Chain of Custody for every fault-injection campaign:
+These rates hold for this model, this workload and register faults only. Configuration memory upsets are not modelled.
 
-    Artifact Integrity: SHA-256 Hashing of RTL source and synthesized bitstream.
+## The three repositories
 
-    Environment Provenance: Immutable Docker Digesting to eliminate "silent" toolchain drift.
+- [fpga-fi-docker](https://github.com/GeometricFoundation/fpga-fi-docker): simulator, Verilog version, tests and receipts
+- [fpga-fi-correlation](https://github.com/GeometricFoundation/fpga-fi-correlation): compares injection results with beam test data
+- this one: results page, [specification](Specification.md) of the Execution Admissibility Boundary, an [example receipt](docs/evidence.example.json) and the [full results](docs/summary.json)
 
-    Deterministic Reconciliation: A pre-export "Safety Receipt" protocol that binds the execution logs to the hardware provenance.
+## Next steps
 
-3. Comparative Analysis
+Not done yet: injection on a real FPGA, configuration memory faults, an open-source PLIC as target instead of the model written for this project.
 
-To facilitate external judgment, the following table compares the EAB Framework with prevailing industry methodologies:
-Feature	Vendor-Proprietary (Xilinx SEM / Intel FI)	Netlist-Based Research Tools	EAB Framework (Ours)
-Primary Goal	Fabric-level error mitigation.	Diagnostic Coverage (DC) calculation.	Runtime Evidentiary Admissibility.
-Evidence Model	"Black Box" reports (Vendor Trust).	Raw data logs (Manual Audit).	Cryptographic Safety Receipt.
-Vendor Neutrality	None (Proprietary).	Limited (Format-dependent).	High (RTL-level Agnostic).
-Auditability	Difficult / Closed.	High, but lacks provenance.	Instant / Self-Verifying.
+## Related work
 
-4. Technical Architecture & Use Case
+- [Open-source fault injection for Xilinx 7-series and UltraScale+ (DATE 2023)](https://past.date-conference.com/proceedings-archive/2023/DATA/793.pdf)
+- [FIJI, netlist-based fault injection](https://link.springer.com/10.1186/s13639-019-0088-7)
+- [DA-FIS (PeerJ, 2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC12453707)
+- [TMR RISC-V processors on FPGA](https://par.nsf.gov/servlets/purl/10442786)
 
-The framework is optimized for the Independent Verification of safety-critical modules, such as the RISC-V Platform-Level Interrupt Controller (PLIC).
-Reference Use Case: RISC-V PLIC on Xilinx Artix-7
-
-    Input: SHA-256 Hash of the PLIC RTL and the target Bitstream.
-
-    Execution: Deterministic SEU injection campaign targeting interrupt priority registers.
-
-    Intended output: A signed Execution Receipt linking the Diagnostic Coverage (DC) claimed in the FMEDA (98.5% in the simulated example) to the specific hardware instance managed by the Linux Kernel.
-
-5. Getting Started
-
-To ensure frictionless inspection, the framework is delivered as a "One-Click" Dockerized environment.
-Prerequisites
-
-    Docker 24.0+
-
-    Supported EDA Toolchain (Vivado / Quartus / Yosys)
-
-Quick Deployment
-
-```bash
-# Clone the repository
-git clone https://github.com/GeometricFoundation/fpga-fi-docker.git
-cd fpga-fi-docker
-
-# Build the image and run a simulated campaign
-docker compose up --build fi-runner
-
-# Or run a short simulated test
-make smoke-test
-```
-
-6. Documentation & Evidence
-
-    Formal Specification: Detailed logic of the Execution Admissibility Boundary.
-
-    Evidence Example: A fictitious JSON "Safety Receipt" showing the format of the cryptographic anchors (Hash, Digest, Signature).
-
-    Partnership Roadmap: Strategic 12-month execution timeline for global certification.
-
-7. Compliance & Standards
-
-This framework is designed to support evidence generation for:
-
-    ISO 26262-8:2018 (Support for safety-related hardware integration)
-
-    DO-254 (Design Assurance Guidance for Airborne Electronic Hardware)
-
-    IEC 61508-2 (Requirements for electrical/electronic/programmable electronic safety-related systems)
-
-Contact: Medesani Ph.D. Massimo/Geometric Foundation
-Quick Start
-
-The Admissibility Boundary
-
-Architecture Diagram
-
-Simulated data dashboard: https://geometricfoundation.github.io/fpga-fi-dashboard/
+Contact: Massimo Medesani, Geometric Foundation

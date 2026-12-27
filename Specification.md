@@ -1,59 +1,57 @@
-# Technical Specification: Execution Admissibility Boundary (EAB)
+# Execution Admissibility Boundary (EAB): specification v3
 
-> **Status: simulation prototype. All published results are simulated data.**
-> Detection rates are preset parameters of the simulator, not measurements on FPGA hardware. The figures must not be used as safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
->
-> This document describes the intended design. The published campaign runner does not perform signing or hardware injection.
+> **All published results are simulated data.** No FPGA was tested. The figures are not safety evidence, and no ISO 26262, DO-254 or IEC 61508 compliance is claimed.
 
-This repository implements the Execution Admissibility Boundary (EAB), a formal framework designed to transition FPGA fault-injection from a "testing activity" to a "certified evidence generation process" for safety-critical systems (ISO 26262, DO-254).
-1. Core Definitions: Reproducibility vs. Admissibility
+## 1. Purpose
 
-To satisfy the rigorous requirements of ASIL-D or DAL-A hardware qualification, we must distinguish between the ability to run a test and the ability to trust its results.
-Term	Scope	Objective
-Reproducibility	Environment	The capability of an independent party to recreate the exact execution state using our Dockerized Environment and CI/CD Pipelines. It proves the toolchain is functional.
-Admissibility	Evidence	The cryptographic proof that a specific benchmark result is authentically derived from a specific, untampered artifact. It proves the result is valid for certification.
-2. The Admissibility Matrix (Chain of Custody)
+A fault injection result is useful to a reviewer only if they can tell which design, configuration and tool version produced it, and can obtain it again. The EAB is a set of checks a result must pass before it is accepted for review.
 
-The framework enforces a strict Hardware-Software Interface (HSI) Integrity layer. No result is considered "Admissible" unless it satisfies the following cryptographic reconciliation:
-Phase 1: Input Provenance (The Immutable Anchor)
+| Term | Question it answers |
+|---|---|
+| Reproducibility | Does running the campaign again give the same result? |
+| Admissibility | Does this result belong to these exact sources and this configuration, unchanged since? |
 
-Every execution starts by generating a unique Provenance ID based on:
+Neither term says that the model is correct, that the fault model is realistic, or that a safety goal is met.
 
-    Source Code Hash: SHA-256 of the RTL/HDL source files.
+## 2. Acceptance checks
 
-    Bitstream Hash: SHA-256 of the synthesized bitstream (post-layout).
+| # | Check | Status in v3 |
+|---|---|---|
+| 1 | SHA-256 of the simulator sources is recorded | implemented |
+| 2 | Configuration, seed and workload digest are recorded | implemented |
+| 3 | Running the campaign again gives an identical result | implemented (`verify`) |
+| 4 | The receipt matches the result | implemented (`verify`) |
+| 5 | The receipt is signed with a known key | implemented, optional |
+| 6 | Bitstream and vendor tool digests are recorded | not implemented: no bitstream is produced |
+| 7 | The campaign ran on an identified device | not implemented: no hardware is used |
 
-    Toolchain Digest: A unique identifier/digest of the Docker container and EDA tool version (Vivado/Quartus/Yosys).
+## 3. Receipt format
 
-Phase 2: Deterministic Process
+An [in-toto Statement v1](https://github.com/in-toto/attestation) with the `https://in-toto.io/attestation/test-result/v0.1` predicate. Subjects are the simulator sources; the configuration entries are digests of the campaign configuration and result. A signed receipt is wrapped in a DSSE envelope with an Ed25519 signature. A signature shows who holds the key, not that the content is right. See [docs/evidence.example.json](docs/evidence.example.json) for an unsigned receipt.
 
-The Fault Injection Campaign is governed by Deterministic Parameters:
+## 4. Fault campaign
 
-    Fault Model: SEU (Single Event Upset) or MBU (Multiple Bit Upset) targeting specific LUT/FF/BRAM coordinates.
+- **Target:** the registers of a PLIC-style interrupt controller with 8 sources and 1 target. Priority, enable, threshold and claim/complete behaviour follow the [RISC-V PLIC specification](https://docs.riscv.org/reference/plic/plic-op-parms.html); the register interface is simplified and it is not a compliant PLIC.
+- **Fault models:** one flipped bit (`sbu`), or two adjacent flipped bits (`mbu2`), at a clock edge.
+- **Fault space:** every bit in every cycle after the 10 configuration cycles. Campaigns are exhaustive or use a seeded sample without replacement.
+- **Reference:** a fault-free run with the same inputs.
 
-    Campaign Seed: A fixed seed ensuring that the fault sequence can be audited and verified by a 3rd party assessor.
+| Outcome | Meaning |
+|---|---|
+| Masked | outputs correct, no alarm, state recovered |
+| Latent | outputs correct, no alarm, state still wrong at the end |
+| Detected, no failure | alarm, outputs correct |
+| Detected failure | alarm no later than the first wrong output |
+| Silent failure | wrong output with no earlier or simultaneous alarm |
 
-Phase 3: Output (The Safety Receipt)
+## 5. Statistics and verdict
 
-The final output is a Signed Execution Receipt. This is not a simple log file, but a structured evidence package that binds the Provenance ID to the Fault Coverage Results. Any discrepancy between these layers invalidates the claim.
-3. Reference Case Study: RISC-V PLIC Validation
+Sampled campaigns report a Wilson interval with finite population correction. The sample size follows [Leveugle et al. (DATE 2009)](https://monkemanx.github.io/paper-summary/statistical_fault_injection_quantify_confidence/). The verdict is `PASSED` when the upper limit of the silent failure interval is at or below the configured threshold (1% by default). The threshold is an example, not a value from a standard.
 
-To demonstrate the efficacy of the EAB framework, we provide a specific validation scenario for a RISC-V Platform-Level Interrupt Controller (PLIC).
+## 6. Model and RTL agreement
 
-    Target Artifact: Open-source RISC-V PLIC (RTL).
+The controller exists twice: in Python and in Verilog. The same faults are run on both and every outcome must match. Agreement shows that the two descriptions behave alike for those faults; a mistake present in both would not be found.
 
-    Hardware Platform: Xilinx Artix-7 FPGA (Fabric-level injection).
+## 7. Relation to standards
 
-    Safety Goal: ASIL-B (Automotive Safety Integrity Level).
-
-    Objective: Verify that a transient fault in the interrupt priority logic does not lead to a "silent" failure of the Safety-Critical Interrupt Service Routine (ISR).
-
-    Admissibility Claim (design goal): The framework is intended to generate an Execution Receipt showing that the claimed Diagnostic Coverage (98.5% in the simulated example) was calculated using the exact RTL version integrated into the final SoC, with zero environmental drift.
-
-4. Why This Framework Is Necessary
-
-Traditional vendor-proprietary tools focus on Offline Validation. However, modern safety-critical systems require Independent Verification (ISO 26262-8).
-
-By using terms like Cryptographic Proof, Tamper-Proof Trace, and Formal Admissibility Logic, this framework solves the "Validity Transfer Risk"—the dangerous assumption that a reporting dashboard is an adequate substitute for the actual integrity of the execution runtime.
-
-Our "few lines of code" serve as the Interface Layer for this complex verification logic, providing a standardized, vendor-neutral bridge for Assessor-grade evidence generation.
+ISO 26262:2018, DO-254 and IEC 61508 are context for the method. This project has not been assessed against any of them. A third edition of ISO 26262 is [in preparation](https://www.ul.com/sis/blog/what-to-expect-with-version-3-of-iso-26262).
