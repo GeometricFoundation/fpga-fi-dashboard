@@ -1,9 +1,10 @@
 {
+  "notice": "Fictitious example of the receipt format. Simulated data: hashes, signature and results are placeholders, not evidence from a real campaign.",
   "receipt_metadata": {
     "receipt_id": "EAB-2026-CERT-00412",
     "timestamp": "2026-05-12T23:15:00Z",
     "framework_version": "v1.2.4-stable",
-    "admissibility_standard": "ISO-26262-8:2018-Compliance"
+    "admissibility_standard": "none claimed (simulated example)"
   },
   "provenance_layer": {
     "description": "Cryptographic anchors linking source to hardware instance",
@@ -31,7 +32,7 @@
     "silent_data_corruption_sdc": 150,
     "diagnostic_coverage_dc": "98.5%",
     "asil_compliance_target": "ASIL-B",
-    "status": "PASSED"
+    "status": "SIMULATED"
   },
   "integrity_seal": {
     "description": "Digital signature ensuring the evidence has not been tampered with post-execution",
